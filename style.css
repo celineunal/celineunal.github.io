@@ -24,12 +24,22 @@ p {
     padding: 0;
 }
 
-a {
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+#content > * {
+    display: flex;
     text-decoration: none;
     color: var(--main);
     margin-left: 1%;
     margin-right: 1%;
-    opacity: 0;
+    outline-offset: 0.1em;
 }
 
 #content {
@@ -51,8 +61,83 @@ a {
     font-size: 2vh;
 }
 
-#footnotetxt {
-    opacity: 0;
+#question {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    color: var(--main);
+    background: var(--dark);
+}
+
+#question::backdrop {
+    background: transparent;
+}
+
+#question button {
+    width: 100%;
+    height: 100%;
+    font-family: 'Ubuntu', sans-serif;
+    font-size: min(7.5vw, 14vh, 6rem);
+    font-weight: 400;
+    line-height: 1.25;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#question.keyboard-open button:focus span {
+    text-decoration: underline 0.04em;
+    text-underline-offset: 0.14em;
+}
+
+#question span {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+
+@keyframes fade-across {
+    from { mask-position: 100% 0; }
+    to { mask-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #content > * {
+        animation: fade-in 1s ease-in-out backwards;
+    }
+
+    #content > :nth-child(2) {
+        animation-duration: 1.5s;
+    }
+
+    #content > :nth-child(3) {
+        animation-duration: 2s;
+    }
+
+    #footnotetxt {
+        animation: fade-in 400ms 2s backwards;
+    }
+
+    #question[open] {
+        animation: fade-in 250ms ease-in-out;
+    }
+
+    /* Fade across each phrase in reading order, even when the line wraps. */
+    #question[open] span {
+        mask: linear-gradient(to right, black 35%, transparent 65%) 0 0 / 300% 100%;
+        animation: fade-across 1.25s ease-in-out 250ms backwards;
+    }
+
+    #question[open] span:last-child {
+        animation-delay: 1.15s;
+        animation-duration: 850ms;
+    }
 }
 
 @media (orientation: portrait) {
@@ -64,7 +149,7 @@ a {
         padding-top: 2%;
     }
     
-    #footnote {
-        font-size 4vh;
+    #question button {
+        font-size: 11vw;
     }
 }

@@ -1,16 +1,9 @@
-/*jslint browser: true*/
-/*global $, jQuery*/
+const about = document.getElementById('about');
+const question = document.getElementById('question');
 
-jQuery(document).ready(function(){
-    $.when( $("content").css("display", "flex").promise() ).done(function() {
-        $.when (
-            $("#content").children().each(
-                function(i, element){
-                    $(element).fadeTo(1000 + i*500, 1);
-            }).promise()
-        ).done(function(){
-            $("#footnotetxt").fadeTo(400, 1);
-        });
-    });
+about.addEventListener('click', (event) => {
+    // WebKit can show keyboard focus on the full-screen button even after a tap.
+    question.classList.toggle('keyboard-open', event.detail === 0);
+    question.showModal();
 });
-
+question.querySelector('button').addEventListener('click', () => question.close());

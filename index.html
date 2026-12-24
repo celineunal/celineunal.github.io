@@ -15,21 +15,31 @@
         <link rel="manifest" href="/site.webmanifest">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono&display=swap" rel="stylesheet">        
+        <link href="https://fonts.googleapis.com/css2?family=Ubuntu&amp;family=Ubuntu+Mono&amp;display=swap" rel="stylesheet">
         <link href="style.css" rel="stylesheet">
         <script src="https://kit.fontawesome.com/8b847668e0.js" crossorigin="anonymous"></script>
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-        <script type=text/javascript src="animation.js"></script>
+        <script src="animation.js" defer></script>
         <base target="_blank">
     </head>
     <body>
-        <div id="content">
-                <a href="mailto:bonuses_16_clays@icloud.com" class="fas fa-envelope"></a>
-                <a href="https://www.linkedin.com/in/celineunal" class="fab fa-linkedin-in"></a>
-                <a href="https://github.com/celineunal" class="fab fa-github" id="last-item"></a>
-        </div>
+        <main id="content">
+            <button type="button" id="about" aria-label="About Celine" title="About Celine" aria-haspopup="dialog">
+                <i class="fas fa-user" aria-hidden="true"></i>
+            </button>
+            <a href="mailto:bonuses_16_clays@icloud.com" aria-label="Email Celine">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/celineunal" aria-label="GitHub">
+                <i class="fab fa-github" aria-hidden="true"></i>
+            </a>
+        </main>
         <div id="footnote">
             <p id="footnotetxt">celine unal, 2026.</p>
         </div>
+        <dialog id="question" aria-label="About Celine">
+            <button type="button" aria-description="Return to the links">
+                <span>What are you,</span> <span>a cop?</span>
+            </button>
+        </dialog>
     </body>
 </html>
