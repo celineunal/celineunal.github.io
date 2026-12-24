@@ -80,6 +80,7 @@ button {
 #question button {
     width: 100%;
     height: 100%;
+    font-family: 'Ubuntu', sans-serif;
     font-size: min(7.5vw, 14vh, 6rem);
     font-weight: 700;
     line-height: 1.25;
@@ -101,14 +102,17 @@ button {
     from { opacity: 0; }
 }
 
+@keyframes fade-across {
+    from { mask-position: 100% 0; }
+    to { mask-position: 0 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-    #content > *,
-    #question[open] span {
+    #content > * {
         animation: fade-in 1s ease-in-out backwards;
     }
 
-    #content > :nth-child(2),
-    #question[open] span:nth-child(2) {
+    #content > :nth-child(2) {
         animation-duration: 1.5s;
     }
 
@@ -124,8 +128,15 @@ button {
         animation: fade-in 250ms ease-in-out;
     }
 
+    /* Fade across each phrase in reading order, even when the line wraps. */
     #question[open] span {
-        animation-delay: 250ms;
+        mask: linear-gradient(to right, black 35%, transparent 65%) 0 0 / 300% 100%;
+        animation: fade-across 1.25s ease-in-out 250ms backwards;
+    }
+
+    #question[open] span:last-child {
+        animation-delay: 1.15s;
+        animation-duration: 850ms;
     }
 }
 
